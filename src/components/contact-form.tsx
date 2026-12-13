@@ -32,12 +32,12 @@ export function ContactForm() {
       setStatus("success"); setValues({ name: "", email: "", message: "", company: "" });
     } catch { setStatus("error"); }
   }
-  return <form onSubmit={handleSubmit} noValidate className="contact-form">
+  return <form onSubmit={handleSubmit} noValidate className="contact-form" aria-busy={status === "sending"}>
     <input name="company" value={values.company} onChange={e => setValues(v => ({ ...v, company: e.target.value }))} className="honeypot" tabIndex={-1} autoComplete="off" aria-hidden/>
-    <label>{copy.formName[locale]}<input name="name" autoComplete="name" value={values.name} onChange={e => setValues(v => ({ ...v, name: e.target.value }))}/>{errors.name && <small>{errors.name}</small>}</label>
-    <label>{copy.formEmail[locale]}<input name="email" type="email" autoComplete="email" value={values.email} onChange={e => setValues(v => ({ ...v, email: e.target.value }))}/>{errors.email && <small>{errors.email}</small>}</label>
-    <label>{copy.formMessage[locale]}<textarea name="message" rows={6} value={values.message} onChange={e => setValues(v => ({ ...v, message: e.target.value }))}/>{errors.message && <small>{errors.message}</small>}</label>
+    <label>{copy.formName[locale]}<input name="name" autoComplete="name" value={values.name} onChange={e => setValues(v => ({ ...v, name: e.target.value }))} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "name-error" : undefined}/>{errors.name && <small id="name-error">{errors.name}</small>}</label>
+    <label>{copy.formEmail[locale]}<input name="email" type="email" autoComplete="email" value={values.email} onChange={e => setValues(v => ({ ...v, email: e.target.value }))} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "email-error" : undefined}/>{errors.email && <small id="email-error">{errors.email}</small>}</label>
+    <label>{copy.formMessage[locale]}<textarea name="message" rows={6} value={values.message} onChange={e => setValues(v => ({ ...v, message: e.target.value }))} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "message-error" : undefined}/>{errors.message && <small id="message-error">{errors.message}</small>}</label>
     <button className="primary-action" disabled={status === "sending"}>{status === "sending" ? copy.formSending[locale] : copy.formSubmit[locale]} <span>↗</span></button>
-    {status === "success" && <p className="form-success">{copy.formSuccess[locale]}</p>}{status === "error" && <p className="form-error">{copy.formError[locale]}</p>}
+    {status === "success" && <p className="form-success" role="status" aria-live="polite">{copy.formSuccess[locale]}</p>}{status === "error" && <p className="form-error" role="alert">{copy.formError[locale]}</p>}
   </form>;
 }

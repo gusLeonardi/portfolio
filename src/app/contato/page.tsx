@@ -4,55 +4,12 @@ import { useLanguage } from "@/context/language-context";
 import { dictionary, siteConfig } from "@/data/content";
 import { ContactForm } from "@/components/contact-form";
 import { GithubIcon, LinkedinIcon, MailIcon, WhatsappIcon } from "@/components/icons";
+import { ScrollReveal, Stagger } from "@/components/motion-primitives";
+import { KineticHeading } from "@/components/kinetic-heading";
 
 export default function ContactPage() {
   const { locale } = useLanguage();
   const copy = dictionary.contact;
-
-  const channels = [
-    { href: `mailto:${siteConfig.email}`, label: "Email", value: siteConfig.email, icon: MailIcon },
-    { href: `https://wa.me/${siteConfig.whatsapp}`, label: "WhatsApp", value: "WhatsApp", icon: WhatsappIcon },
-    { href: siteConfig.linkedin, label: "LinkedIn", value: "LinkedIn", icon: LinkedinIcon },
-    { href: siteConfig.github, label: "GitHub", value: "GitHub", icon: GithubIcon },
-  ];
-
-  return (
-    <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-24">
-      <header className="max-w-2xl">
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          <span className="font-mono text-accent">{"// "}</span>
-          {copy.title[locale]}
-        </h1>
-        <p className="mt-3 text-base text-muted">{copy.subtitle[locale]}</p>
-      </header>
-
-      <div className="mt-14 grid gap-12 sm:grid-cols-5 sm:gap-16">
-        <div className="sm:col-span-2">
-          <div className="flex flex-col gap-3">
-            {channels.map(({ href, label, value, icon: Icon }) => (
-              <a
-                key={label}
-                href={href}
-                target={href.startsWith("http") ? "_blank" : undefined}
-                rel={href.startsWith("http") ? "noreferrer" : undefined}
-                className="flex items-center gap-3 rounded-sm border border-border bg-surface px-4 py-3.5 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
-              >
-                <span className="flex h-9 w-9 flex-none items-center justify-center rounded-sm border border-border bg-accent-soft text-accent">
-                  <Icon className="h-4.5 w-4.5" />
-                </span>
-                <span>
-                  <span className="block font-mono text-xs uppercase tracking-wide text-muted">{label}</span>
-                  {value}
-                </span>
-              </a>
-            ))}
-          </div>
-        </div>
-
-        <div className="sm:col-span-3">
-          <ContactForm />
-        </div>
-      </div>
-    </div>
-  );
+  const channels = [{ href: `mailto:${siteConfig.email}`, label: "Email", value: siteConfig.email, icon: MailIcon }, { href: `https://wa.me/${siteConfig.whatsapp}`, label: "WhatsApp", value: "WhatsApp", icon: WhatsappIcon }, { href: siteConfig.linkedin, label: "LinkedIn", value: "LinkedIn", icon: LinkedinIcon }, { href: siteConfig.github, label: "GitHub", value: "GitHub", icon: GithubIcon }];
+  return <div className="contact-page"><section className="contact-page__hero page-shell"><ScrollReveal><p className="section-kicker">/ 05 — {locale === "pt" ? "CONEXÕES" : "CONNECTIONS"}</p><KineticHeading>{locale === "pt" ? "Vamos construir algo relevante." : "Let’s build something relevant."}</KineticHeading><p>{copy.subtitle[locale]}</p></ScrollReveal></section><section className="contact-page__body page-shell"><ScrollReveal className="contact-page__channels"><p className="section-kicker">{locale === "pt" ? "CANAIS PROFISSIONAIS" : "PROFESSIONAL CHANNELS"}</p><Stagger>{channels.map(({ href, label, value, icon: Icon }) => <a key={label} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noreferrer" : undefined} className="contact-channel"><span><Icon className="icon" /></span><div><small>{label}</small><strong>{value}</strong></div><b>↗</b></a>)}</Stagger></ScrollReveal><ScrollReveal className="contact-page__form"><p className="section-kicker">{locale === "pt" ? "ENVIE UMA MENSAGEM" : "SEND A MESSAGE"}</p><ContactForm /></ScrollReveal></section></div>;
 }

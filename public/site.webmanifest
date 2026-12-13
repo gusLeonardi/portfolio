@@ -1,0 +1,11 @@
+{
+  "name": "Gustavo Leonardi — Software Engineering",
+  "short_name": "Gustavo Leonardi",
+  "icons": [
+    { "src": "/images/brand/gl-dark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" },
+    { "src": "/images/brand/gl-light.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "theme_color": "#08090B",
+  "background_color": "#08090B",
+  "display": "standalone"
+}

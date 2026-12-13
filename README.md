@@ -36,9 +36,11 @@ https://www.figma.com/design/DV5dIJR6QSNuIARWeF3Suw/Prototipo-Portfolio?node-id=
 -   Interface bilíngue em Português e Inglês;
 -   Tema claro e escuro;
 -   Layout responsivo para diferentes tamanhos de tela;
+-   Hero cinematográfica com OrbitalSphere e animações respeitando reduced motion;
 -   Página **Sobre Mim** com apresentação, áreas de atuação e objetivos
     profissionais;
--   Página **Projetos** com linha do tempo;
+-   Página **Projetos** com estudos de caso profissionais e acadêmicos;
+-   Página de estudo individual para cada projeto;
 -   Tecnologias utilizadas em cada projeto;
 -   Links para repositórios públicos dos projetos, quando disponíveis;
 -   Imagens dos projetos em funcionamento;
@@ -46,7 +48,8 @@ https://www.figma.com/design/DV5dIJR6QSNuIARWeF3Suw/Prototipo-Portfolio?node-id=
 -   Página **Contato** com e-mail, WhatsApp, LinkedIn e GitHub;
 -   Formulário de contato com validação;
 -   Envio de e-mails pelo back-end utilizando Resend;
--   Proteção básica contra spam utilizando honeypot.
+-   Proteção contra spam utilizando honeypot, validação server-side e rate limiting;
+-   Identidade visual oficial Zeus GL no Header, Footer, favicon e manifest.
 
 ## 🛠️ Tecnologias
 
@@ -57,6 +60,8 @@ https://www.figma.com/design/DV5dIJR6QSNuIARWeF3Suw/Prototipo-Portfolio?node-id=
 -   **Tailwind CSS** --- estilização, responsividade e temas
     claro/escuro.
 -   **Resend** --- envio de e-mails pelo formulário de contato.
+-   **Motion** e **GSAP** --- microinterações e sequências vinculadas à rolagem.
+-   **Simple Icons** --- ícones das tecnologias.
 -   **Vercel** --- hospedagem e deploy da aplicação.
 
 ## 📦 Principais dependências
@@ -113,8 +118,11 @@ npm install
 Crie um arquivo `.env.local` na raiz do projeto:
 
 ``` env
+NEXT_PUBLIC_SITE_URL=https://seu-dominio.vercel.app
 RESEND_API_KEY=sua_chave_do_resend
 CONTACT_EMAIL_TO=seu_email
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
 ```
 
 > Nunca envie o arquivo `.env.local` ou sua `RESEND_API_KEY` para o
@@ -154,12 +162,31 @@ automaticamente um novo deploy.
 
 **Aplicação publicada:** https://portfolio-delta-liart-63.vercel.app
 
-Para o formulário funcionar em produção, configure na Vercel:
+Para SEO correto e o formulário funcionar em produção, configure na Vercel:
 
 ``` env
+NEXT_PUBLIC_SITE_URL
 RESEND_API_KEY
 CONTACT_EMAIL_TO
+UPSTASH_REDIS_REST_URL
+UPSTASH_REDIS_REST_TOKEN
 ```
+
+`UPSTASH_REDIS_REST_URL` e `UPSTASH_REDIS_REST_TOKEN` são recomendados para
+rate limiting distribuído entre instâncias serverless. Sem eles, o endpoint
+usa apenas um fallback best-effort em memória.
+
+## ✅ Validação antes da publicação
+
+``` bash
+npm run lint
+npm run build
+npm audit --omit=dev
+git diff --check
+```
+
+A rota `/design-preview` é exclusiva para desenvolvimento e é bloqueada em
+produção. O arquivo `.env.local` nunca deve ser versionado.
 
 ## 📚 Projeto acadêmico
 
